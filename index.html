@@ -1,0 +1,2315 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+
+<title>For My Best Friend ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    color:white;
+    background:#08050d;
+}
+
+/* =========================
+   APP
+========================= */
+
+#app{
+    width:100%;
+    height:100vh;
+    height:100svh;
+    position:relative;
+    overflow:hidden;
+}
+
+/* =========================
+   PAGES
+========================= */
+
+.page{
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    padding:25px 18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:
+        translateY(35px)
+        scale(.97);
+
+    transition:
+        opacity .7s ease,
+        transform .8s cubic-bezier(.22,.61,.36,1);
+
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+
+.page.active{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0) scale(1);
+    z-index:10;
+}
+
+.content{
+    width:min(100%,900px);
+    text-align:center;
+    position:relative;
+    z-index:20;
+}
+
+/* =========================
+   BACKGROUNDS
+========================= */
+
+#page1{
+    background:
+    radial-gradient(
+        circle at 50% 25%,
+        rgba(255,100,170,.18),
+        transparent 35%
+    ),
+    linear-gradient(
+        180deg,
+        #15091b,
+        #07050c
+    );
+}
+
+#page2{
+    background:
+    radial-gradient(
+        circle at 50% 10%,
+        rgba(150,120,255,.2),
+        transparent 35%
+    ),
+    #090611;
+}
+
+#page3{
+    background:
+    radial-gradient(
+        circle at 50% 50%,
+        rgba(255,100,170,.14),
+        transparent 45%
+    ),
+    #07050b;
+}
+
+#page4{
+    background:
+    radial-gradient(
+        circle at 50% 20%,
+        rgba(255,126,182,.15),
+        transparent 40%
+    ),
+    #090610;
+}
+
+#page5{
+    background:
+    radial-gradient(
+        circle at 10% 10%,
+        rgba(255,100,170,.15),
+        transparent 30%
+    ),
+    radial-gradient(
+        circle at 90% 90%,
+        rgba(140,110,255,.15),
+        transparent 35%
+    ),
+    #090611;
+}
+
+#page6{
+    background:#020207;
+}
+
+/* =========================
+   AMBIENT ORBS
+========================= */
+
+.orb{
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    filter:blur(65px);
+    opacity:.2;
+    pointer-events:none;
+}
+
+.orb1{
+    background:#ff6fae;
+    top:-100px;
+    left:-80px;
+}
+
+.orb2{
+    background:#8c73ff;
+    bottom:-100px;
+    right:-80px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.glow-btn{
+    border:1px solid rgba(255,255,255,.2);
+
+    padding:15px 28px;
+
+    border-radius:999px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff72aa,
+        #9178f5
+    );
+
+    color:white;
+
+    font-weight:700;
+    font-size:15px;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 0 25px rgba(255,100,170,.4),
+        0 12px 35px rgba(0,0,0,.35);
+
+    transition:.3s;
+}
+
+.glow-btn:hover{
+    transform:translateY(-3px) scale(1.04);
+
+    box-shadow:
+        0 0 40px rgba(255,100,170,.6),
+        0 15px 45px rgba(0,0,0,.4);
+}
+
+.glow-btn:active{
+    transform:scale(.95);
+}
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart{
+    position:fixed;
+    bottom:-40px;
+
+    pointer-events:none;
+
+    z-index:2;
+
+    animation:
+        floatHeart linear forwards;
+}
+
+@keyframes floatHeart{
+
+    0%{
+        transform:
+            translateY(0)
+            scale(.5)
+            rotate(0);
+
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:
+            translateY(-115vh)
+            scale(1.3)
+            rotate(30deg);
+
+        opacity:0;
+    }
+}
+
+/* =========================
+   STARS
+========================= */
+
+.star{
+    position:absolute;
+    color:white;
+
+    animation:
+        twinkle 2s ease-in-out infinite;
+
+    opacity:.5;
+}
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:.2;
+        transform:scale(.6);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.4);
+    }
+}
+
+/* =========================
+   PAGE 1
+========================= */
+
+.intro{
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(32px,9vw,65px);
+
+    line-height:1.1;
+
+    margin:10px 0 25px;
+
+    text-shadow:
+        0 0 30px rgba(255,100,170,.35);
+}
+
+.intro small{
+    display:block;
+
+    font-family:"DM Sans",sans-serif;
+
+    font-size:
+        clamp(16px,4vw,21px);
+
+    color:#ffd8e9;
+
+    margin-bottom:8px;
+}
+
+.intro span{
+    display:block;
+
+    opacity:0;
+
+    animation:
+        fadeUp .8s forwards;
+}
+
+.intro span:nth-child(2){
+    animation-delay:1s;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   DANCING GIRLS
+========================= */
+
+.dance-scene{
+    width:100%;
+    height:270px;
+
+    position:relative;
+
+    max-width:450px;
+
+    margin:auto;
+}
+
+.girl{
+    position:absolute;
+
+    bottom:10px;
+
+    width:125px;
+    height:235px;
+}
+
+.girl1{
+    left:5%;
+
+    animation:
+        dance1 .7s ease-in-out infinite alternate;
+}
+
+.girl2{
+    right:5%;
+
+    animation:
+        dance2 .7s ease-in-out infinite alternate;
+}
+
+@keyframes dance1{
+
+    from{
+        transform:
+            rotate(-7deg)
+            translateY(5px);
+    }
+
+    to{
+        transform:
+            rotate(7deg)
+            translateY(-14px);
+    }
+}
+
+@keyframes dance2{
+
+    from{
+        transform:
+            rotate(7deg)
+            translateY(-3px);
+    }
+
+    to{
+        transform:
+            rotate(-7deg)
+            translateY(-16px);
+    }
+}
+
+.head{
+    position:absolute;
+
+    width:75px;
+    height:80px;
+
+    left:25px;
+    top:20px;
+
+    background:#ffd0b8;
+
+    border-radius:50%;
+
+    z-index:3;
+}
+
+.hair{
+    position:absolute;
+
+    width:88px;
+    height:100px;
+
+    left:18px;
+    top:5px;
+
+    background:#3b2735;
+
+    border-radius:
+        50%
+        50%
+        40%
+        45%;
+
+    z-index:2;
+}
+
+.eye{
+    position:absolute;
+
+    width:7px;
+    height:9px;
+
+    background:#241a29;
+
+    border-radius:50%;
+
+    top:48px;
+}
+
+.eye1{
+    left:22px;
+}
+
+.eye2{
+    right:22px;
+}
+
+.smile{
+    position:absolute;
+
+    width:22px;
+    height:10px;
+
+    left:27px;
+    top:63px;
+
+    border-bottom:
+        3px solid #a54c62;
+
+    border-radius:50%;
+}
+
+.body{
+    position:absolute;
+
+    width:78px;
+    height:90px;
+
+    left:24px;
+    top:95px;
+
+    border-radius:
+        25px
+        25px
+        12px
+        12px;
+
+    background:#ff78ad;
+}
+
+.girl2 .body{
+    background:#8173e9;
+}
+
+.arm{
+    position:absolute;
+
+    width:18px;
+    height:70px;
+
+    top:102px;
+
+    background:#ffd0b8;
+
+    border-radius:20px;
+
+    z-index:1;
+}
+
+.arm1{
+    left:10px;
+    transform:rotate(40deg);
+}
+
+.arm2{
+    right:5px;
+    transform:rotate(-45deg);
+}
+
+.leg{
+    position:absolute;
+
+    width:25px;
+    height:75px;
+
+    top:178px;
+
+    background:#29334b;
+
+    border-radius:10px;
+}
+
+.leg1{
+    left:34px;
+}
+
+.leg2{
+    left:68px;
+}
+
+.shoe{
+    position:absolute;
+
+    width:34px;
+    height:13px;
+
+    top:239px;
+
+    background:white;
+
+    border-radius:20px;
+}
+
+.shoe1{
+    left:26px;
+}
+
+.shoe2{
+    left:65px;
+}
+
+/* =========================
+   PAGE 2
+========================= */
+
+.cozy{
+    position:relative;
+
+    width:100%;
+    max-width:520px;
+
+    height:245px;
+
+    margin:auto;
+}
+
+.sofa{
+    position:absolute;
+
+    left:5%;
+    bottom:15px;
+
+    width:90%;
+    height:100px;
+
+    border-radius:
+        30px
+        30px
+        15px
+        15px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #70516e,
+            #3d2b41
+        );
+}
+
+.sofa:before{
+    content:"";
+
+    position:absolute;
+
+    left:7%;
+    right:7%;
+
+    top:-20px;
+
+    height:55px;
+
+    border-radius:30px;
+
+    background:#806080;
+}
+
+.sitting{
+    position:absolute;
+
+    width:130px;
+    height:190px;
+
+    bottom:35px;
+}
+
+.sitting1{
+    left:15%;
+}
+
+.sitting2{
+    right:15%;
+}
+
+.sitting-head{
+    position:absolute;
+
+    width:66px;
+    height:70px;
+
+    left:32px;
+    top:0;
+
+    background:#ffd0b8;
+
+    border-radius:50%;
+
+    z-index:3;
+}
+
+.sitting-hair{
+    position:absolute;
+
+    width:80px;
+    height:85px;
+
+    left:25px;
+    top:-8px;
+
+    background:#3b2735;
+
+    border-radius:50%;
+
+    z-index:2;
+}
+
+.sitting-body{
+    position:absolute;
+
+    width:88px;
+    height:85px;
+
+    left:21px;
+    top:65px;
+
+    background:#f18ab3;
+
+    border-radius:25px;
+}
+
+.sitting2 .sitting-body{
+    background:#7e8ce5;
+}
+
+.sitting-arm{
+    position:absolute;
+
+    width:16px;
+    height:65px;
+
+    background:#ffd0b8;
+
+    border-radius:20px;
+
+    top:75px;
+
+    z-index:3;
+}
+
+.sitting1 .sitting-arm{
+    right:10px;
+
+    transform:rotate(-55deg);
+}
+
+.sitting2 .sitting-arm{
+    left:5px;
+
+    transform:rotate(55deg);
+}
+
+.sitting-leg{
+    position:absolute;
+
+    width:60px;
+    height:25px;
+
+    top:140px;
+
+    background:#29334b;
+
+    border-radius:20px;
+}
+
+.sitting1 .sitting-leg{
+    left:38px;
+
+    transform:rotate(10deg);
+}
+
+.sitting2 .sitting-leg{
+    right:22px;
+
+    transform:rotate(-10deg);
+}
+
+.friend-text{
+    min-height:220px;
+
+    font-family:"Caveat",cursive;
+
+    font-size:
+        clamp(25px,6.5vw,42px);
+
+    line-height:1.2;
+
+    margin-bottom:15px;
+}
+
+.friend-text .line{
+    display:block;
+
+    opacity:0;
+
+    transform:translateY(15px);
+}
+
+.friend-text .line.show{
+    animation:
+        lineIn .8s forwards;
+}
+
+@keyframes lineIn{
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   PAGE 3 VIDEO
+========================= */
+
+.section-title{
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(25px,7vw,45px);
+
+    line-height:1.2;
+
+    margin-bottom:20px;
+}
+
+.video-box{
+    width:100%;
+    max-width:760px;
+
+    margin:auto;
+
+    padding:7px;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff76ad,
+            #8977f0
+        );
+
+    box-shadow:
+        0 0 40px rgba(255,100,170,.2),
+        0 25px 70px rgba(0,0,0,.5);
+}
+
+.video-box video{
+    width:100%;
+
+    display:block;
+
+    border-radius:19px;
+
+    background:#000;
+
+    aspect-ratio:16/9;
+
+    object-fit:contain;
+}
+
+/*
+   IMPORTANT:
+   Video is NOT muted.
+   Browser controls provide sound.
+*/
+
+.video-info{
+    font-family:"Caveat",cursive;
+
+    font-size:
+        clamp(22px,5vw,31px);
+
+    line-height:1.2;
+
+    color:#f5e9f3;
+
+    margin:20px auto;
+}
+
+/* =========================
+   PAGE 4
+========================= */
+
+.letter{
+    width:100%;
+    max-width:760px;
+
+    padding:30px 22px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.14);
+
+    border-radius:25px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.35);
+
+    text-align:left;
+}
+
+.letter-label{
+    color:#ff82b4;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    font-size:12px;
+
+    margin-bottom:20px;
+}
+
+.letter-text{
+    font-family:"Caveat",cursive;
+
+    font-size:
+        clamp(23px,5.8vw,35px);
+
+    line-height:1.3;
+}
+
+.letter-text p{
+    margin-bottom:25px;
+}
+
+/* =========================
+   PAGE 5 CARDS
+========================= */
+
+.cards-title{
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(26px,7vw,45px);
+
+    margin-bottom:22px;
+}
+
+.cards{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:12px;
+
+    max-width:720px;
+
+    margin:auto;
+}
+
+.card{
+    height:175px;
+
+    perspective:1000px;
+
+    cursor:pointer;
+}
+
+.card-inner{
+    width:100%;
+    height:100%;
+
+    position:relative;
+
+    transform-style:preserve-3d;
+
+    transition:
+        transform .8s
+        cubic-bezier(.2,.7,.2,1);
+}
+
+.card.open .card-inner{
+    transform:rotateY(180deg);
+}
+
+.card-face{
+    position:absolute;
+
+    inset:0;
+
+    backface-visibility:hidden;
+
+    border-radius:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:15px;
+
+    text-align:center;
+}
+
+.card-front{
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,120,175,.2),
+            rgba(140,120,255,.2)
+        ),
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+}
+
+.gift{
+    font-size:40px;
+
+    margin-bottom:10px;
+
+    animation:
+        giftFloat 2s ease-in-out infinite;
+}
+
+@keyframes giftFloat{
+
+    50%{
+        transform:
+            translateY(-7px)
+            rotate(4deg);
+    }
+}
+
+.card-back{
+    transform:rotateY(180deg);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,120,175,.28),
+            rgba(130,110,255,.28)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+}
+
+.card-back p{
+    font-family:"Caveat",cursive;
+
+    font-size:22px;
+
+    line-height:1.2;
+}
+
+/* =========================
+   PAGE 6
+========================= */
+
+.final-stars{
+    position:absolute;
+    inset:0;
+}
+
+.final-title{
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(30px,8vw,65px);
+
+    line-height:1.1;
+
+    text-shadow:
+        0 0 35px
+        rgba(255,100,170,.4);
+}
+
+.final-heart{
+    font-size:55px;
+
+    margin-bottom:20px;
+
+    animation:
+        heartBeat 1.4s infinite;
+
+    filter:
+        drop-shadow(
+            0 0 20px
+            rgba(255,100,170,.7)
+        );
+}
+
+@keyframes heartBeat{
+
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+.final-subtitle{
+    font-family:"Caveat",cursive;
+
+    font-size:
+        clamp(24px,6vw,38px);
+
+    margin:22px auto;
+
+    max-width:700px;
+
+    color:#f1e5f5;
+}
+
+.always{
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(28px,7vw,52px);
+
+    color:#ffb4d3;
+
+    margin-bottom:30px;
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music{
+    position:fixed;
+
+    right:15px;
+    top:15px;
+
+    z-index:100;
+
+    width:47px;
+    height:47px;
+
+    border-radius:50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    background:
+        rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti{
+    position:fixed;
+
+    top:-20px;
+
+    width:8px;
+    height:12px;
+
+    z-index:999;
+
+    pointer-events:none;
+
+    animation:
+        fall 1.6s linear forwards;
+}
+
+@keyframes fall{
+
+    to{
+        transform:
+            translate(
+                var(--x),
+                105vh
+            )
+            rotate(720deg);
+
+        opacity:0;
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(min-width:600px){
+
+    .page{
+        padding:40px;
+    }
+
+    .cards{
+        gap:18px;
+    }
+
+    .card{
+        height:210px;
+    }
+
+    .letter{
+        padding:45px;
+    }
+
+    .girl1{
+        left:17%;
+    }
+
+    .girl2{
+        right:17%;
+    }
+}
+
+@media(max-width:380px){
+
+    .dance-scene{
+        transform:scale(.85);
+        transform-origin:center bottom;
+
+        margin-bottom:-25px;
+    }
+
+    .friend-text{
+        font-size:23px;
+    }
+
+    .card{
+        height:160px;
+    }
+
+    .card-back p{
+        font-size:19px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div id="app">
+
+<!-- ======================================================
+     MUSIC
+====================================================== -->
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button
+    class="music"
+    id="musicBtn"
+    title="Play / Pause Music">
+    🔇
+</button>
+
+
+<!-- ======================================================
+     PAGE 1
+====================================================== -->
+
+<section class="page active" id="page1">
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="content">
+
+<div class="dance-scene">
+
+<!-- GIRL 1 -->
+
+<div class="girl girl1">
+
+<div class="hair"></div>
+
+<div class="head">
+    <span class="eye eye1"></span>
+    <span class="eye eye2"></span>
+    <span class="smile"></span>
+</div>
+
+<div class="arm arm1"></div>
+<div class="arm arm2"></div>
+
+<div class="body"></div>
+
+<div class="leg leg1"></div>
+<div class="leg leg2"></div>
+
+<div class="shoe shoe1"></div>
+<div class="shoe shoe2"></div>
+
+</div>
+
+
+<!-- GIRL 2 -->
+
+<div class="girl girl2">
+
+<div class="hair"></div>
+
+<div class="head">
+    <span class="eye eye1"></span>
+    <span class="eye eye2"></span>
+    <span class="smile"></span>
+</div>
+
+<div class="arm arm1"></div>
+<div class="arm arm2"></div>
+
+<div class="body"></div>
+
+<div class="leg leg1"></div>
+<div class="leg leg2"></div>
+
+<div class="shoe shoe1"></div>
+<div class="shoe shoe2"></div>
+
+</div>
+
+</div>
+
+
+<div class="intro">
+
+<small>Oyeee… ruk! 👀❤️</small>
+
+<span>Tumhare liye</span>
+
+<span>kuch special hai… ✨</span>
+
+</div>
+
+
+<button
+    class="glow-btn"
+    onclick="go(2)">
+    Click karo 💗
+</button>
+
+</div>
+</section>
+
+
+<!-- ======================================================
+     PAGE 2
+====================================================== -->
+
+<section class="page" id="page2">
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="content">
+
+<div class="cozy">
+
+<div class="sofa"></div>
+
+
+<div class="sitting sitting1">
+
+<div class="sitting-hair"></div>
+
+<div class="sitting-head">
+    <span class="eye eye1"></span>
+    <span class="eye eye2"></span>
+    <span class="smile"></span>
+</div>
+
+<div class="sitting-body"></div>
+
+<div class="sitting-arm"></div>
+
+<div class="sitting-leg"></div>
+
+</div>
+
+
+<div class="sitting sitting2">
+
+<div class="sitting-hair"></div>
+
+<div class="sitting-head">
+    <span class="eye eye1"></span>
+    <span class="eye eye2"></span>
+    <span class="smile"></span>
+</div>
+
+<div class="sitting-body"></div>
+
+<div class="sitting-arm"></div>
+
+<div class="sitting-leg"></div>
+
+</div>
+
+</div>
+
+
+<div class="friend-text" id="friendText">
+
+<span class="line">
+Pata hai tum mere liye kya ho?
+</span>
+
+<span class="line">
+Tum meri sirf dost nahi…
+</span>
+
+<span class="line">
+Tum mere dil ka sukoon ho.
+</span>
+
+<span class="line">
+Mera chain ho.
+</span>
+
+<span class="line">
+Aur meri life ki woh insan ho…
+</span>
+
+<span class="line">
+Jiske saath reh kar mujhe lagta hai<br>
+meri zindagi thori aur asaan hai. 🤍
+</span>
+
+</div>
+
+
+<button
+    class="glow-btn"
+    onclick="go(3)">
+    Aur sunna hai? 🥹
+</button>
+
+</div>
+</section>
+
+
+<!-- ======================================================
+     PAGE 3
+====================================================== -->
+
+<section class="page" id="page3">
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="content">
+
+<h2 class="section-title">
+Kuch memories explain nahi hoti…<br>
+bas feel hoti hain. ❤️
+</h2>
+
+
+<div class="video-box">
+
+<!--
+===========================================================
+YOUR UPLOADED VIDEO
+===========================================================
+
+Rename your uploaded video to:
+
+memories.mp4
+
+and put it beside index.html.
+
+IMPORTANT:
+The "muted" attribute is NOT used.
+
+Therefore the original audio/song/voice inside your
+video will play normally when you press Play.
+
+===========================================================
+-->
+
+<video
+    id="memoryVideo"
+    controls
+    playsinline
+    preload="metadata">
+
+    <source
+        src="memories.mp4"
+        type="video/mp4">
+
+    Aapka browser video support nahi karta.
+
+</video>
+
+</div>
+
+
+<p class="video-info">
+Ye sirf moments nahi hain…<br>
+ye woh yaadein hain jinhe main kabhi khona nahi chahti. ❤️
+</p>
+
+
+<button
+    class="glow-btn"
+    onclick="go(4)">
+    Next Memory 💌
+</button>
+
+</div>
+</section>
+
+
+<!-- ======================================================
+     PAGE 4
+====================================================== -->
+
+<section class="page" id="page4">
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="content">
+
+<div class="letter">
+
+<div class="letter-label">
+A little something for you
+</div>
+
+<div class="letter-text" id="letterText">
+
+<p>
+Mohabbat agar har kisi ko nahi milti…
+to kabhi kabhi Allah ek aisa dost de deta hai
+jo mohabbat ki kami mehsoos hi nahi hone deta.
+</p>
+
+<p>
+Tumhare saath hansi bhi real lagti hai,
+khamoshi bhi comfortable lagti hai,
+aur problems bhi thori choti lagne lagti hain.
+</p>
+
+<p>
+Tum meri poori duniya nahi ho…
+lekin meri duniya ka bohot khoobsurat hissa ho.
+</p>
+
+</div>
+
+</div>
+
+<br>
+
+<button
+    class="glow-btn"
+    onclick="go(5)">
+    Ek last surprise hai 👀
+</button>
+
+</div>
+</section>
+
+
+<!-- ======================================================
+     PAGE 5
+====================================================== -->
+
+<section class="page" id="page5">
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<div class="content">
+
+<h2 class="cards-title">
+Chaar choti si baatein… 🎁
+</h2>
+
+
+<div class="cards">
+
+
+<!-- CARD 1 -->
+
+<div class="card" onclick="openCard(this)">
+
+<div class="card-inner">
+
+<div class="card-face card-front">
+
+<div class="gift">
+🎁
+</div>
+
+<strong>
+Open Me 🤍
+</strong>
+
+</div>
+
+<div class="card-face card-back">
+
+<p>
+Thank you for always being you.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CARD 2 -->
+
+<div class="card" onclick="openCard(this)">
+
+<div class="card-inner">
+
+<div class="card-face card-front">
+
+<div class="gift">
+👀
+</div>
+
+<strong>
+A Secret 👀
+</strong>
+
+</div>
+
+<div class="card-face card-back">
+
+<p>
+Tum shayad realize nahi karti,
+lekin tum meri life mein
+bohot important ho.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CARD 3 -->
+
+<div class="card" onclick="openCard(this)">
+
+<div class="card-inner">
+
+<div class="card-face card-front">
+
+<div class="gift">
+🫶
+</div>
+
+<strong>
+A Promise 🫶
+</strong>
+
+</div>
+
+<div class="card-face card-back">
+
+<p>
+Chahe life kitni bhi change ho,
+main hamari dosti ki memories
+hamesha special rakhungi.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CARD 4 -->
+
+<div class="card" onclick="openCard(this)">
+
+<div class="card-inner">
+
+<div class="card-face card-front">
+
+<div class="gift">
+💌
+</div>
+
+<strong>
+Last One 💌
+</strong>
+
+</div>
+
+<div class="card-face card-back">
+
+<p>
+I'm genuinely lucky
+to have you.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<br>
+
+<button
+    class="glow-btn"
+    onclick="go(6)">
+    Final Surprise ✨
+</button>
+
+</div>
+</section>
+
+
+<!-- ======================================================
+     PAGE 6
+====================================================== -->
+
+<section class="page" id="page6">
+
+<div
+    class="final-stars"
+    id="finalStars">
+</div>
+
+<div class="content">
+
+<div class="final-heart">
+❤️
+</div>
+
+<h1 class="final-title">
+Thank you for existing<br>
+in my life.
+</h1>
+
+<p class="final-subtitle">
+Tum meri favourite memories ka ek
+bohot beautiful part ho.
+</p>
+
+<div class="always">
+Best friends?<br>
+Always. ♡
+</div>
+
+<button
+    class="glow-btn"
+    onclick="restart()">
+    Start Again 🔄
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* ======================================================
+   PAGE NAVIGATION
+====================================================== */
+
+let currentPage = 1;
+
+function go(number){
+
+    if(number === currentPage)
+        return;
+
+    const oldPage =
+        document.getElementById(
+            "page" + currentPage
+        );
+
+    const newPage =
+        document.getElementById(
+            "page" + number
+        );
+
+    oldPage.classList.remove("active");
+
+    setTimeout(()=>{
+
+        newPage.classList.add("active");
+
+        currentPage = number;
+
+        if(number === 2){
+            startFriendText();
+        }
+
+        if(number === 4){
+            startTyping();
+        }
+
+        if(number === 6){
+            makeFinalStars();
+
+            setTimeout(()=>{
+                confetti(80);
+            },1000);
+        }
+
+    },100);
+
+}
+
+
+/* ======================================================
+   PAGE 2 TEXT
+====================================================== */
+
+let friendStarted = false;
+
+function startFriendText(){
+
+    if(friendStarted)
+        return;
+
+    friendStarted = true;
+
+    const lines =
+        document.querySelectorAll(
+            "#friendText .line"
+        );
+
+    lines.forEach((line,index)=>{
+
+        setTimeout(()=>{
+
+            line.classList.add("show");
+
+        }, index * 1050);
+
+    });
+
+}
+
+
+/* ======================================================
+   LETTER TYPING
+====================================================== */
+
+let typed = false;
+
+function startTyping(){
+
+    if(typed)
+        return;
+
+    typed = true;
+
+    const paragraphs =
+        document.querySelectorAll(
+            "#letterText p"
+        );
+
+    paragraphs.forEach((p,pIndex)=>{
+
+        const text =
+            p.textContent.trim();
+
+        p.textContent = "";
+
+        let i = 0;
+
+        function type(){
+
+            if(i < text.length){
+
+                p.textContent +=
+                    text.charAt(i);
+
+                i++;
+
+                setTimeout(type,28);
+
+            }
+
+        }
+
+        setTimeout(
+            type,
+            pIndex * 2300
+        );
+
+    });
+
+}
+
+
+/* ======================================================
+   FLOATING HEARTS
+====================================================== */
+
+const hearts = [
+    "♡",
+    "♥",
+    "❤",
+    "💗",
+    "💖",
+    "✨"
+];
+
+function makeHeart(){
+
+    const h =
+        document.createElement("div");
+
+    h.className = "heart";
+
+    h.textContent =
+        hearts[
+            Math.floor(
+                Math.random() *
+                hearts.length
+            )
+        ];
+
+    h.style.left =
+        Math.random() * 100 + "%";
+
+    h.style.fontSize =
+        12 +
+        Math.random() * 18 +
+        "px";
+
+    h.style.animationDuration =
+        5 +
+        Math.random() * 6 +
+        "s";
+
+    h.style.color =
+        Math.random() > .5
+        ? "#ff9fc8"
+        : "#bbaeff";
+
+    document.body.appendChild(h);
+
+    setTimeout(()=>{
+        h.remove();
+    },12000);
+
+}
+
+setInterval(makeHeart,600);
+
+
+/* ======================================================
+   CREATE STARS
+====================================================== */
+
+function createStars(){
+
+    document
+    .querySelectorAll(".page")
+    .forEach(page=>{
+
+        for(let i=0;i<10;i++){
+
+            const s =
+                document.createElement("div");
+
+            s.className="star";
+
+            s.textContent =
+                Math.random()>.5
+                ? "✦"
+                : "•";
+
+            s.style.left =
+                Math.random()*100+"%";
+
+            s.style.top =
+                Math.random()*100+"%";
+
+            s.style.animationDelay =
+                Math.random()*3+"s";
+
+            page.appendChild(s);
+
+        }
+
+    });
+
+}
+
+createStars();
+
+
+/* ======================================================
+   FINAL STARS
+====================================================== */
+
+function makeFinalStars(){
+
+    const box =
+        document.getElementById(
+            "finalStars"
+        );
+
+    if(box.dataset.done)
+        return;
+
+    box.dataset.done="yes";
+
+    for(let i=0;i<100;i++){
+
+        const s =
+            document.createElement("div");
+
+        s.className="star";
+
+        s.textContent =
+            Math.random()>.5
+            ? "✦"
+            : "•";
+
+        s.style.left =
+            Math.random()*100+"%";
+
+        s.style.top =
+            Math.random()*100+"%";
+
+        s.style.fontSize =
+            3+
+            Math.random()*7+
+            "px";
+
+        s.style.animationDelay =
+            Math.random()*4+"s";
+
+        box.appendChild(s);
+
+    }
+
+}
+
+
+/* ======================================================
+   CONFETTI
+====================================================== */
+
+function confetti(amount=50){
+
+    const colors=[
+        "#ff75ad",
+        "#ffb3d2",
+        "#9d7cff",
+        "#ffffff",
+        "#ffd166"
+    ];
+
+    for(let i=0;i<amount;i++){
+
+        const c =
+            document.createElement("div");
+
+        c.className="confetti";
+
+        c.style.left =
+            Math.random()*100+"%";
+
+        c.style.setProperty(
+            "--x",
+            (Math.random()*300-150)+"px"
+        );
+
+        c.style.background =
+            colors[
+                Math.floor(
+                    Math.random()*colors.length
+                )
+            ];
+
+        c.style.animationDelay =
+            Math.random()*.5+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+            c.remove();
+        },2200);
+
+    }
+
+}
+
+
+/* ======================================================
+   CARDS
+====================================================== */
+
+function openCard(card){
+
+    if(card.classList.contains("open"))
+        return;
+
+    card.classList.add("open");
+
+    confetti(20);
+
+}
+
+
+/* ======================================================
+   MUSIC BUTTON
+====================================================== */
+
+const music =
+    document.getElementById(
+        "bgMusic"
+    );
+
+const musicBtn =
+    document.getElementById(
+        "musicBtn"
+    );
+
+let playing=false;
+
+musicBtn.addEventListener(
+    "click",
+    async()=>{
+
+        if(!playing){
+
+            try{
+
+                await music.play();
+
+                playing=true;
+
+                musicBtn.textContent="🎵";
+
+            }catch(error){
+
+                alert(
+                    "Music start nahi ho saki. Dobara button press karein."
+                );
+
+            }
+
+        }else{
+
+            music.pause();
+
+            playing=false;
+
+            musicBtn.textContent="🔇";
+
+        }
+
+    }
+);
+
+
+/* ======================================================
+   VIDEO AUDIO
+====================================================== */
+
+/*
+IMPORTANT:
+
+The video is NOT muted.
+
+So if memories.mp4 contains:
+- song
+- voice
+- dialogue
+- background music
+
+it will all play from the video itself.
+
+The visitor only needs to press the Play button
+on the video.
+
+*/
+
+const video =
+    document.getElementById(
+        "memoryVideo"
+    );
+
+video.addEventListener(
+    "play",
+    ()=>{
+        confetti(10);
+    }
+);
+
+
+/* ======================================================
+   RESTART
+====================================================== */
+
+function restart(){
+
+    const current =
+        document.getElementById(
+            "page"+currentPage
+        );
+
+    const first =
+        document.getElementById(
+            "page1"
+        );
+
+    current.classList.remove("active");
+
+    setTimeout(()=>{
+
+        first.classList.add("active");
+
+        currentPage=1;
+
+        /* reset friend text */
+
+        friendStarted=false;
+
+        document
+        .querySelectorAll(
+            "#friendText .line"
+        )
+        .forEach(line=>{
+            line.classList.remove("show");
+        });
+
+
+        /* reset cards */
+
+        document
+        .querySelectorAll(".card")
+        .forEach(card=>{
+            card.classList.remove("open");
+        });
+
+
+        /* reset letter */
+
+        typed=false;
+
+        document.getElementById(
+            "letterText"
+        ).innerHTML=`
+
+<p>
+Mohabbat agar har kisi ko nahi milti…
+to kabhi kabhi Allah ek aisa dost de deta hai
+jo mohabbat ki kami mehsoos hi nahi hone deta.
+</p>
+
+<p>
+Tumhare saath hansi bhi real lagti hai,
+khamoshi bhi comfortable lagti hai,
+aur problems bhi thori choti lagne lagti hain.
+</p>
+
+<p>
+Tum meri poori duniya nahi ho…
+lekin meri duniya ka bohot khoobsurat hissa ho.
+</p>
+
+        `;
+
+
+        /* reset video */
+
+        video.pause();
+
+        video.currentTime=0;
+
+
+        /* reset final stars */
+
+        const stars =
+            document.getElementById(
+                "finalStars"
+            );
+
+        stars.innerHTML="";
+
+        delete stars.dataset.done;
+
+
+        confetti(35);
+
+    },500);
+
+}
+
+</script>
+
+</body>
+</html>
+```
